@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar Bahasa Jawa untuk Kelas 4 SDN 2 Mlopoharjo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #eef6ff;
+      color: #222;
+    }
+
+    header {
+      background: #2e7d32;
+      color: white;
+      text-align: center;
+      padding: 16px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 15px;
+    }
+
+    .card {
+      background: white;
+      padding: 16px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    h2 {
+      color: #2e7d32;
+      margin-top: 0;
+      font-size: 20px;
+    }
+
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 8px;
+      min-width: 92px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid #c8e6c9;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #e8f5e9;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #c8e6c9;
+      transform: scale(1.04);
+    }
+
+    .aksara-utama {
+      font-size: 34px;
+      line-height: 1.1;
+    }
+
+    .aksara-latin {
+      font-size: 13px;
+      margin-top: 6px;
+      color: #444;
+      font-weight: bold;
+    }
+
+    .display {
+      font-size: 42px;
+      padding: 15px;
+      min-height: 64px;
+      background: #fffde7;
+      border: 2px dashed #43a047;
+      border-radius: 10px;
+      word-wrap: break-word;
+    }
+
+    #latin {
+      font-size: 28px;
+      font-weight: bold;
+      color: #1565c0;
+      margin-top: 14px;
+      min-height: 34px;
+    }
+
+    .controls {
+      margin-top: 12px;
+    }
+
+    button {
+      padding: 10px 15px;
+      cursor: pointer;
+      margin: 4px 4px 4px 0;
+      border: none;
+      border-radius: 8px;
+      background: #2e7d32;
+      color: white;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #1b5e20;
+    }
+
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      height: 120px;
+      font-size: 20px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #bbb;
+    }
+
+    .keterangan {
+      font-size: 14px;
+      color: #555;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    .status-suara {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #2e7d32;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Belajar Bahasa Jawa untuk Kelas 4 SDN 2 Mlopoharjo</h1>
+    <p>Media Pembelajaran Aksara Jawa Interaktif</p>
+  </header>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>Hasil Rangkaian</h2>
+      <div id="hasil" class="display"></div>
+      <div id="latin"></div>
+
+      <div class="controls">
+        <button onclick="bacaHasil()">🔊 Baca Hasil</button>
+        <button onclick="hapusTerakhir()">⌫ Hapus</button>
+        <button onclick="hapusSemua()">🗑 Bersihkan</button>
+        <button onclick="tambahSpasi()">Spasi</button>
+      </div>
+      <div id="statusSuara" class="status-suara"></div>
+    </div>
+
+    <div class="card">
+      <h2>Aksara Jawa</h2>
+      <div class="grid" id="aksara"></div>
+    </div>
+
+    <div class="card">
+      <h2>Sandhangan dan Tanda</h2>
+      <div class="grid" id="sandangan"></div>
+      <div class="keterangan">
+        ꦿ = Cakra &nbsp;|&nbsp;
+        ꦾ = Pengkal &nbsp;|&nbsp;
+        ꦽ = Pa Cerek &nbsp;|&nbsp;
+        ꦁ = Cecak &nbsp;|&nbsp;
+        ꦂ = Layar &nbsp;|&nbsp;
+        ꦃ = Wignyan &nbsp;|&nbsp;
+        ꧀ = Pangkon
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Pasangan</h2>
+      <div class="grid" id="pasangan"></div>
+    </div>
+
+    <div class="card">
+      <h2>Kalimat</h2>
+      <textarea id="kalimat" placeholder="Hasil rangkaian bisa ditambahkan ke sini untuk menyusun kalimat..."></textarea>
+      <br><br>
+      <button onclick="simpanKalimat()">Tambahkan ke Kalimat</button>
+      <button onclick="bacaKalimat()">🔊 Baca Kalimat</button>
+      <button onclick="bersihkanKalimat()">Hapus Kalimat</button>
+    </div>
+
+  </div>
+
+  <script>
+    const aksara = [
+      ["ꦲ", "ha"], ["ꦤ", "na"], ["ꦕ", "ca"], ["ꦫ", "ra"], ["ꦏ", "ka"],
+      ["ꦢ", "da"], ["ꦠ", "ta"], ["ꦱ", "sa"], ["ꦮ", "wa"], ["ꦭ", "la"],
+      ["ꦥ", "pa"], ["ꦝ", "dha"], ["ꦗ", "ja"], ["ꦪ", "ya"], ["ꦚ", "nya"],
+      ["ꦩ", "ma"], ["ꦒ", "ga"], ["ꦧ", "ba"], ["ꦛ", "tha"], ["ꦔ", "nga"]
+    ];
+
+    const sandangan = [
+      ["ꦶ", "i"],
+      ["ꦸ", "u"],
+      ["ꦺ", "è"],
+      ["ꦼ", "ê"],
+      ["ꦺꦴ", "o"],
+      ["ꦿ", "-ra"],
+      ["ꦾ", "-ya"],
+      ["ꦽ", "rê"],
+      ["ꦁ", "-ng"],
+      ["ꦂ", "-r"],
+      ["ꦃ", "-h"],
+      ["꧀", "pangkon"]
+    ];
+
+    const pasangan = [
+      ["꧀ꦲ", "h"], ["꧀ꦤ", "n"], ["꧀ꦕ", "c"], ["꧀ꦫ", "r"], ["꧀ꦏ", "k"],
+      ["꧀ꦢ", "d"], ["꧀ꦠ", "t"], ["꧀ꦱ", "s"], ["꧀ꦮ", "w"], ["꧀ꦭ", "l"],
+      ["꧀ꦥ", "p"], ["꧀ꦝ", "dh"], ["꧀ꦗ", "j"], ["꧀ꦪ", "y"], ["꧀ꦚ", "ny"],
+      ["꧀ꦩ", "m"], ["꧀ꦒ", "g"], ["꧀ꦧ", "b"], ["꧀ꦛ", "th"], ["꧀ꦔ", "ng"]
+    ];
+
+    const mapDasar = Object.fromEntries(aksara);
+
+    const mapPasangan = {
+      "꧀ꦲ": "ha", "꧀ꦤ": "na", "꧀ꦕ": "ca", "꧀ꦫ": "ra", "꧀ꦏ": "ka",
+      "꧀ꦢ": "da", "꧀ꦠ": "ta", "꧀ꦱ": "sa", "꧀ꦮ": "wa", "꧀ꦭ": "la",
+      "꧀ꦥ": "pa", "꧀ꦝ": "dha", "꧀ꦗ": "ja", "꧀ꦪ": "ya", "꧀ꦚ": "nya",
+      "꧀ꦩ": "ma", "꧀ꦒ": "ga", "꧀ꦧ": "ba", "꧀ꦛ": "tha", "꧀ꦔ": "nga"
+    };
+
+    let jawa = [];
+
+    const hasilEl = document.getElementById("hasil");
+    const latinEl = document.getElementById("latin");
+    const statusSuaraEl = document.getElementById("statusSuara");
+
+    function buatTombol(data, targetId) {
+      const target = document.getElementById(targetId);
+      data.forEach(([simbol, label]) => {
+        const btn = document.createElement("button");
+        btn.className = "btn";
+        btn.type = "button";
+        btn.innerHTML = `
+          <div class="aksara-utama">${simbol}</div>
+          <div class="aksara-latin">${label}</div>
+        `;
+        btn.onclick = () => {
+          jawa.push(simbol);
+          transliterasi();
+          bacaTombol(simbol, label);
+        };
+        target.appendChild(btn);
+      });
+    }
+
+    function hilangkanVokalAkhir(sukuKata) {
+      return sukuKata.replace(/[aiueoêè]+$/i, "");
+    }
+
+    function gantiVokalAkhir(sukuKata, vokalBaru) {
+      return hilangkanVokalAkhir(sukuKata) + vokalBaru;
+    }
+
+    function transliterasi() {
+      let hasilLatin = [];
+
+      for (let i = 0; i < jawa.length; i++) {
+        const simbol = jawa[i];
+
+        if (mapDasar[simbol]) {
+          hasilLatin.push(mapDasar[simbol]);
+          continue;
+        }
+
+        if (mapPasangan[simbol]) {
+          if (hasilLatin.length > 0) {
+            const sebelumnya = hasilLatin.pop();
+            hasilLatin.push(hilangkanVokalAkhir(sebelumnya));
+          }
+          hasilLatin.push(mapPasangan[simbol]);
+          continue;
+        }
+
+        if (simbol === "ꦶ") {
+          if (hasilLatin.length > 0) hasilLatin.push(gantiVokalAkhir(hasilLatin.pop(), "i"));
+          continue;
+        }
+
+        if (simbol === "ꦸ") {
+          if (hasilLatin.length > 0) hasilLatin.push(gantiVokalAkhir(hasilLatin.pop(), "u"));
+          continue;
+        }
+
+        if (simbol === "ꦺ") {
+          if (hasilLatin.length > 0) hasilLatin.push(gantiVokalAkhir(hasilLatin.pop(), "è"));
+          continue;
+        }
+
+        if (simbol === "ꦼ") {
+          if (hasilLatin.length > 0) hasilLatin.push(gantiVokalAkhir(hasilLatin.pop(), "ê"));
+          continue;
+        }
+
+        if (simbol === "ꦺꦴ") {
+          if (hasilLatin.length > 0) hasilLatin.push(gantiVokalAkhir(hasilLatin.pop(), "o"));
+          continue;
+        }
+
+        if (simbol === "꧀") {
+          if (hasilLatin.length > 0) {
+            hasilLatin.push(hilangkanVokalAkhir(hasilLatin.pop()));
+          }
+          continue;
+        }
+
+        if (simbol === "ꦿ") {
+          if (hasilLatin.length > 0) {
+            hasilLatin.push(hilangkanVokalAkhir(hasilLatin.pop()) + "ra");
+          }
+          continue;
+        }
+
+        if (simbol === "ꦾ") {
+          if (hasilLatin.length > 0) {
+            hasilLatin.push(hilangkanVokalAkhir(hasilLatin.pop()) + "ya");
+          }
+          continue;
+        }
+
+        if (simbol === "ꦽ") {
+          hasilLatin.push("rê");
+          continue;
+        }
+
+        if (simbol === "ꦁ") {
+          if (hasilLatin.length > 0) {
+            hasilLatin.push(hasilLatin.pop() + "ng");
+          } else {
+            hasilLatin.push("ng");
+          }
+          continue;
+        }
+
+        if (simbol === "ꦂ") {
+          if (hasilLatin.length > 0) {
+            hasilLatin.push(hasilLatin.pop() + "r");
+          } else {
+            hasilLatin.push("r");
+          }
+          continue;
+        }
+
+        if (simbol === "ꦃ") {
+          if (hasilLatin.length > 0) {
+            hasilLatin.push(hasilLatin.pop() + "h");
+          } else {
+            hasilLatin.push("h");
+          }
+          continue;
+        }
+
+        if (simbol === " ") {
+          hasilLatin.push(" ");
+        }
+      }
+
+      hasilEl.textContent = jawa.join("");
+      latinEl.textContent = hasilLatin.join("");
+    }
+
+    /* =======================
+       PENGATURAN SUARA JAWA / INDONESIA
+    ======================= */
+
+    let suaraTerpilih = null;
+
+    function cariSuaraJawaAtauIndo() {
+      if (!("speechSynthesis" in window)) return null;
+      const daftar = speechSynthesis.getVoices() || [];
+      if (daftar.length === 0) return null;
+
+      // Prioritas 1: suara bahasa Jawa
+      const jawa = daftar.find(v =>
+        /^(jv|jav)/i.test(v.lang) || /javanese|jawa/i.test(v.name)
+      );
+      if (jawa) return jawa;
+
+      // Prioritas 2: suara bahasa Indonesia
+      const indo = daftar.find(v =>
+        /^id/i.test(v.lang) || /indonesia/i.test(v.name)
+      );
+      if (indo) return indo;
+
+      return null;
+    }
+
+    function perbaruiInfoSuara() {
+      suaraTerpilih = cariSuaraJawaAtauIndo();
+      if (suaraTerpilih) {
+        statusSuaraEl.textContent = `Suara aktif: ${suaraTerpilih.name} (${suaraTerpilih.lang})`;
+      } else {
+        statusSuaraEl.textContent = "Catatan: Suara Jawa/Indonesia belum terdeteksi di perangkat ini.";
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      speechSynthesis.onvoiceschanged = perbaruiInfoSuara;
+      perbaruiInfoSuara();
+    }
+
+    function ubahVokalKeBunyiJawa(teks) {
+      // Menyesuaikan 'a' terbuka (ha, na, ca...) menjadi bunyi 'o' dan 'ê/è' menjadi 'e'
+      return teks
+        .replace(/\b([bcdfghjklmnpqrstvwxyz]{1,3})a\b/gi, "$1o")
+        .replace(/[êè]/gi, "e");
+    }
+
+    function bacaTombol(simbol, label) {
+      const panduanBunyi = {
+        "ꦶ": "wulu, i",
+        "ꦸ": "suku, u",
+        "ꦺ": "taling, e",
+        "ꦼ": "pepet, e",
+        "ꦺꦴ": "taling tarung, o",
+        "ꦿ": "cakra, ro",
+        "ꦾ": "pengkal, yo",
+        "ꦽ": "pa cerek, re",
+        "ꦁ": "cecak, eng",
+        "ꦂ": "layar, er",
+        "ꦃ": "wignyan, eh",
+        "꧀": "pangkon"
+      };
+
+      baca(panduanBunyi[simbol] || label);
+    }
+
+    function baca(teks) {
+      if (!("speechSynthesis" in window) || !teks || !teks.trim()) return;
+
+      if (!suaraTerpilih) {
+        suaraTerpilih = cariSuaraJawaAtauIndo();
+      }
+
+      // Cegah jatuh ke suara bahasa Inggris jika suara Jawa/Indonesia tidak tersedia
+      if (!suaraTerpilih) {
+        perbaruiInfoSuara();
+        return;
+      }
+
+      speechSynthesis.cancel();
+
+      const teksJawa = ubahVokalKeBunyiJawa(teks);
+      const ucap = new SpeechSynthesisUtterance(teksJawa);
+      ucap.voice = suaraTerpilih;
+      ucap.lang = suaraTerpilih.lang;
+      ucap.rate = 0.85;
+
+      speechSynthesis.speak(ucap);
+    }
+
+    /* =======================
+       TOMBOL KONTROL
+    ======================= */
+
+    function hapusTerakhir() {
+      if (jawa.length === 0) return;
+      jawa.pop();
+      transliterasi();
+    }
+
+    function hapusSemua() {
+      jawa = [];
+      transliterasi();
+    }
+
+    function tambahSpasi() {
+      jawa.push(" ");
+      transliterasi();
+    }
+
+    function simpanKalimat() {
+      const textarea = document.getElementById("kalimat");
+      if (!latinEl.textContent) return;
+      textarea.value += latinEl.textContent + " ";
+    }
+
+    function bersihkanKalimat() {
+      document.getElementById("kalimat").value = "";
+    }
+
+    function bacaHasil() {
+      baca(latinEl.textContent);
+    }
+
+    function bacaKalimat() {
+      baca(document.getElementById("kalimat").value);
+    }
+
+    buatTombol(aksara, "aksara");
+    buatTombol(sandangan, "sandangan");
+    buatTombol(pasangan, "pasangan");
+    transliterasi();
+  </script>
+
+</body>
+</html>
